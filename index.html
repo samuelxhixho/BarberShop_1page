@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Elite Barber Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="description" content="Elite Barber Shop in Tirana offers modern haircuts, beard trims, and styling. Book your appointment today.">
+
+    <meta name="keywords" content="barber, tirana barber, haircut tirana, beard trim, elite barber shop">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Elite Barber Shop">
+
+    <meta name="geo.region" content="AL-TR">
+    <meta name="geo.placename" content="Tirana">
+
+</head>
+<body>
+
+    <header>
+        <h1><img src="images/logo1.jpeg" alt="Elite Barber Shop"></h1>
+
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#services">Services</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Find Us</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero">
+        <h1><span class="gold">Fresh</span> Cuts. <span class="gold">Sharp</span> Style.</h1>
+        <p><span class="gold">Professional</span> barber <span class="gold">services</span> in Tirana.</p>
+        <button><a href="tel:+355692582057">Book Now</a></button> <!-- Don't forget to put the link -->
+    </section>
+
+    <section class="work" id="gallery">
+
+        <video autoplay muted loop playsinline class="work-video">
+            <source src="images/video.mp4" type="video/mp4">
+        </video>
+
+        <div class="work-content">
+            <h1><img src="images/logo1.jpeg" alt="Elite Barber Shop" class="logo_work"></h1>
+            <h2>Our Work</h2>
+
+            <div class="gallery">
+                <img src="images/cut1.jpg" class="slide1">
+                <img src="images/cut2.jpg" class="slide2">
+                <img src="images/cut3.jpg" class="slide3">
+            </div>
+        </div>
+
+    </section>
+
+    <section class="services" id="services">
+        <h1><img src="images/logo1.jpeg" alt="Elite Barber Shop" class="logo_services"></h1>
+        <h2>Our Services</h2>
+
+        <div class="services-carousel few"> <!-- Use this when a lot of services >> <div class="services-carousel few">-->
+            <div class="services-carousel">
+
+                <div class="service-card">
+                    <h3>Haircut</h3>
+                    <div class="line"></div>
+                    <p>Clean modern fade</p>
+                    <span>500 Lek</span>
+                </div>
+
+                <div class="service-card">
+                    <h3>Beard Trim</h3>
+                    <div class="line"></div>
+                    <p>Sharp beard styling</p>
+                    <span>300 Lek</span>
+                </div>
+
+                <div class="service-card">
+                    <h3>Hair + Beard</h3>
+                    <div class="line"></div>
+                    <p>Full premium package</p>
+                    <span>700 Lek</span>
+                </div>
+
+                <div class="service-card">
+                    <h3>Kids Cut</h3>
+                    <div class="line"></div>
+                    <p>Safe & stylish</p>
+                    <span>400 Lek</span>
+                </div>
+
+
+            </div>
+        </div>
+
+    </section>
+
+    <section class="contact" id="contact">
+
+        <h2>Find Us</h2>
+
+        <div class="map-container">
+
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d5039.684137124677!2d19.80800064995131!3d41.31725759169194!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2s"
+                width="100%"
+                height="400"
+                style="border:0;"
+                loading="lazy">
+            </iframe>
+
+            <div class="map-dark-overlay"></div>
+
+            <a class="map-btn"
+                href="https://maps.app.goo.gl/cnBq18r3dpGD9dJk6"
+                target="_blank">
+                    Get Directions
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <script>
+        const carousel = document.querySelector('.services-carousel');
+
+        
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        carousel.addEventListener('mousedown', (e) => {
+            isDown = true;
+            carousel.classList.add('active');
+            startX = e.pageX;
+            scrollLeft = carousel.scrollLeft;
+        });
+
+        carousel.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+
+        carousel.addEventListener('mouseup', () => {
+            isDown = false;
+        });
+
+        carousel.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+
+            e.preventDefault();
+
+            const x = e.pageX;
+            const walk = (x - startX) * 2;
+
+            carousel.scrollLeft = scrollLeft - walk;
+
+            // 🔥 INFINITE LOOP LOGIC
+            const maxScroll = carousel.scrollWidth / 2;
+
+            if (carousel.scrollLeft >= maxScroll) {
+                carousel.scrollLeft = 0;
+            }
+        });
+    </script>
+</body>
+</html>
